@@ -7,10 +7,11 @@ Pre-compiled [fastfetch](https://github.com/fastfetch-cli/fastfetch) binaries fo
 ## Available Builds
 
 | File | Target | Notes |
-|---|---|---|
+| --- | --- | --- |
 | `fastfetchARM32` | ARM 32-bit (with NEON) | most ARM devices: routers, TVs, set-top boxes |
 | `fastfetchnoneon` | ARM 32-bit (no NEON) | older ARM CPUs without NEON — check with `cat /proc/cpuinfo` |
 | `fastfetch32or64` | x86 / x86_64 | 32-bit binary, runs on both 32 and 64-bit x86 Linux |
+| `fastfetchRISCV32` | RISC-V 32-bit (rv32, double-float) | static musl build, tested in [LinuxPDF](https://github.com/ading2210/linuxpdf) (kernel 4.15) |
 
 > **Note:** Kernel 4.x+ recommended. Older kernels may cause a Segmentation fault.
 
@@ -40,6 +41,10 @@ curl -Lo fastfetch https://raw.githubusercontent.com/wikiepeidia/fastfetch-preco
 curl -Lo fastfetch https://raw.githubusercontent.com/wikiepeidia/fastfetch-precomplied-builds/main/builds/fastfetch32or64 && chmod +x fastfetch && ./fastfetch
 ```
 
+```bash
+curl -Lo fastfetch https://raw.githubusercontent.com/wikiepeidia/fastfetch-precomplied-builds/main/builds/fastfetchRISCV32 && chmod +x fastfetch && ./fastfetch
+```
+
 ### Using wget
 
 ```bash
@@ -52,6 +57,10 @@ wget -O fastfetch https://raw.githubusercontent.com/wikiepeidia/fastfetch-precom
 
 ```bash
 wget -O fastfetch https://raw.githubusercontent.com/wikiepeidia/fastfetch-precomplied-builds/main/builds/fastfetch32or64 && chmod +x fastfetch && ./fastfetch
+```
+
+```bash
+wget -O fastfetch https://raw.githubusercontent.com/wikiepeidia/fastfetch-precomplied-builds/main/builds/fastfetchRISCV32 && chmod +x fastfetch && ./fastfetch
 ```
 
 ### Copy from your machine via SCP
@@ -76,6 +85,10 @@ chmod +x fastfetchnoneon && ./fastfetchnoneon
 chmod +x fastfetch32or64 && ./fastfetch32or64
 ```
 
+```bash
+chmod +x fastfetchRISCV32 && ./fastfetchRISCV32
+```
+
 ---
 
 ## Screenshots
@@ -90,11 +103,11 @@ chmod +x fastfetch32or64 && ./fastfetch32or64
 
 ### x86 GDB Linux
 
-![GDB Screenshot](images/gdb.png)\
+![GDB Screenshot](images/gdb.png)
 
 ### google collab
 
-![Google Colab Screenshot](images/colab.png)
+![Google Colab Screenshot](images/COLAB.png)
 
 ### alpine linux
 
@@ -110,6 +123,9 @@ chmod +x fastfetch32or64 && ./fastfetch32or64
 
 ![Extra Screenshot](images/2025-10-26-181536918.jpg)
 
+### linux pdf
+
+![1796740217358](images/download.png)
 ---
 
 ## Building From Source
@@ -160,6 +176,20 @@ cd ~/somewhere/fastfetch && rm -rf CMakeFiles CMakeCache.txt && cmake . -DCMAKE_
 
 ```bash
 cmake .. -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=x86 -DCMAKE_C_COMPILER=gcc -DCMAKE_C_FLAGS="-m32" -DCMAKE_EXE_LINKER_FLAGS="-static" -DENABLE_IMAGEMAGICK=OFF -DENABLE_RPM=OFF -DENABLE_SQLITE3=OFF -DENABLE_DBUS=OFF -DENABLE_DCONF=OFF -DENABLE_VULKAN=OFF -DENABLE_X11=OFF -DENABLE_WAYLAND=OFF -DENABLE_OPENCL=OFF -DENABLE_GLX=OFF -DENABLE_EGL=OFF -DENABLE_PULSE=OFF -DENABLE_DDCUTIL=OFF -DENABLE_DIRECTX_HEADERS=OFF -DENABLE_ELF=OFF -DENABLE_CHAFA=OFF && make -j$(nproc)
+```
+
+#### RISC-V 32-bit
+
+Uses [Zig](https://ziglang.org/) as the cross compiler (no `sudo` needed). Run from the `fastfetch` folder:
+
+```bash
+python3 -m venv ~/zig && ~/zig/bin/pip install ziglang cmake ninja
+printf '#!/bin/sh\nexec ~/zig/bin/python -m ziglang cc -target riscv32-linux-musl -static "$@"\n' > ~/zig/cc
+printf '#!/bin/sh\nexec ~/zig/bin/python -m ziglang ar "$@"\n' > ~/zig/ar
+printf '#!/bin/sh\nexec ~/zig/bin/python -m ziglang ranlib "$@"\n' > ~/zig/ranlib
+chmod +x ~/zig/cc ~/zig/ar ~/zig/ranlib
+PATH=~/zig/bin:$PATH cmake -S . -B build-rv32 -G Ninja -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=riscv32 -DCMAKE_C_COMPILER=$HOME/zig/cc -DCMAKE_AR=$HOME/zig/ar -DCMAKE_RANLIB=$HOME/zig/ranlib -DCMAKE_C_FLAGS=-Wno-date-time -DCMAKE_BUILD_TYPE=Release -DBUILD_FLASHFETCH=OFF -DENABLE_IMAGE_LOGO=OFF -DENABLE_ZLIB=OFF -DENABLE_THREADS=OFF -DENABLE_LUA=OFF -DENABLE_WORDEXP=OFF -DENABLE_LTO=OFF -DENABLE_WCWIDTH=OFF -DENABLE_VULKAN=OFF -DENABLE_WAYLAND=OFF -DENABLE_XCB_RANDR=OFF -DENABLE_XRANDR=OFF -DENABLE_DRM=OFF -DENABLE_VADRM=OFF -DENABLE_VAX11=OFF -DENABLE_VDPAU=OFF -DENABLE_GIO=OFF -DENABLE_DCONF=OFF -DENABLE_EET=OFF -DENABLE_DBUS=OFF -DENABLE_SQLITE3=OFF -DENABLE_RPM=OFF -DENABLE_EGL=OFF -DENABLE_GLX=OFF -DENABLE_OPENCL=OFF -DENABLE_ELF=OFF -DENABLE_LIBZFS=OFF
+PATH=~/zig/bin:$PATH cmake --build build-rv32
 ```
 
 ---
