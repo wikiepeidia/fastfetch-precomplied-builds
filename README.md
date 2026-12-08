@@ -128,6 +128,11 @@ chmod +x fastfetchRISCV32 && ./fastfetchRISCV32
 ![1796740217358](images/download.png)
 ---
 
+### WSM
+
+![alt text](images/image.png)
+> Notice: this doesnt work , i need to rebuild it , but for Apple devices, you can use Brew or there are trillions of pre-built binaries out there LOL like this one
+
 ## Building From Source
 
 Only needed if the pre-built binaries don't work for your device.
