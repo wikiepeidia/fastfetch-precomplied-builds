@@ -128,10 +128,10 @@ chmod +x fastfetchRISCV32 && ./fastfetchRISCV32
 ![1796740217358](images/download.png)
 ---
 
-### WSM
+### [WSM (Windows Subsystem for macOS)](https://github.com/mxhm11cr/WSM)
 
-![alt text](images/image.png)
-> Notice: this doesnt work , i need to rebuild it , but for Apple devices, you can use Brew or there are trillions of pre-built binaries out there LOL like this one
+![WSM Screenshot](images/image.png)
+> Notice: My own build doesn't work here yet and needs a rebuild (the screenshot above uses the official pre-built `fastfetch-macos-universal` binary). That said, for Apple devices you can just use Homebrew or any of the trillions of pre-built binaries out there — [Action Retro](https://www.youtube.com/@ActionRetro) on YouTube even ran builds on vintage PowerPC/68k Macs like a Mac Plus, so for Apple it's not really an issue TBH!
 
 ## Building From Source
 
