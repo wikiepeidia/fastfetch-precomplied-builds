@@ -97,9 +97,15 @@ chmod +x fastfetchRISCV32 && ./fastfetchRISCV32
 
 ![WebOS Screenshot](images/webos.png)
 
+[![Watch fastfetch on WebOS](https://img.youtube.com/vi/gYgz3eJipiM/hqdefault.jpg)](https://www.youtube.com/shorts/gYgz3eJipiM)
+
+▶ [Watch on YouTube Shorts](https://www.youtube.com/shorts/gYgz3eJipiM)
+
 ### FPT Router
 
-![FPT Router Screenshot](images/fptrouter.png)
+[![FPT Router Screenshot](images/fptrouter.png)](https://www.tiktok.com/@minhbelum/video/7628113351129795860)
+
+▶ [Watch on TikTok](https://www.tiktok.com/@minhbelum/video/7628113351129795860)
 
 ### x86 GDB Linux
 
@@ -121,7 +127,11 @@ chmod +x fastfetchRISCV32 && ./fastfetchRISCV32
 
 ### tinycore linux on limbopc android
 
-![Extra Screenshot](images/2025-10-26-181536918.jpg)
+![TinyCore Linux Screenshot](images/2025-10-26-181536918.jpg)
+
+[![Watch fastfetch on TinyCore Linux](https://img.youtube.com/vi/VpGlbQwPXLo/hqdefault.jpg)](https://www.youtube.com/shorts/VpGlbQwPXLo)
+
+▶ [Watch on YouTube Shorts](https://www.youtube.com/shorts/VpGlbQwPXLo)
 
 ### linux pdf
 
