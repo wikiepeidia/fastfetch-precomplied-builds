@@ -143,6 +143,11 @@ chmod +x fastfetchRISCV32 && ./fastfetchRISCV32
 ![WSM Screenshot](images/image.png)
 > Notice: My own build doesn't work here yet and needs a rebuild (the screenshot above uses the official pre-built `fastfetch-macos-universal` binary). That said, for Apple devices you can just use Homebrew or any of the trillions of pre-built binaries out there — [Action Retro](https://www.youtube.com/@ActionRetro) on YouTube even ran builds on vintage PowerPC/68k Macs like a Mac Plus, so for Apple it's not really an issue TBH!
 
+### Redmi A1 (ADB)
+
+![Redmi A1 Screenshot](images/2026-12-10%20%285%29.png)
+> Running `fastfetchARM32` via ADB on a Redmi A1 (`MT6761V/WBB`). Check out [XIAMOAI-220733SG-DESTRUCTION](https://github.com/wikiepeidia/XIAMOAI-220733SG-DESTRUCTION) for more experiments and "experience" things!
+
 ## Building From Source
 
 Only needed if the pre-built binaries don't work for your device.
