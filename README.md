@@ -138,6 +138,11 @@ chmod +x fastfetchRISCV32 && ./fastfetchRISCV32
 ![1796740217358](images/download.png)
 ---
 
+### PNG image
+
+> DopeOS was distributed on PNG and renaming to HTML would boot linux so technically is a PNG
+![1798474227333](images/1798474227333.png)
+
 ### [WSM (Windows Subsystem for macOS)](https://github.com/mxhm11cr/WSM)
 
 ![WSM Screenshot](images/image.png)
