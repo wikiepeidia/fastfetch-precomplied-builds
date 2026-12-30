@@ -158,6 +158,7 @@ chmod +x fastfetchRISCV32 && ./fastfetchRISCV32
 
 #### WASM android 
 
+![iwisiatmp_5c5ffed7-bc50-4733-a55c-172689afb711.jpeg](images/tmp_5c5ffed7-bc50-4733-a55c-172689afb711.jpeg)
 
 ## Building From Source
 
