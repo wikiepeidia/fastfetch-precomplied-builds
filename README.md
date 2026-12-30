@@ -14,7 +14,7 @@ Pre-compiled [fastfetch](https://github.com/fastfetch-cli/fastfetch) binaries fo
 | `fastfetchRISCV32` | RISC-V 32-bit (rv32, double-float) | static musl build, tested in [LinuxPDF](https://github.com/ading2210/linuxpdf) (kernel 4.15) |
 
 > **Note:** Kernel 4.x+ recommended. Older kernels may cause a Segmentation fault.
-
+> Note: there is no arm64 build method  or run method (just change name shits and giggles)  because it is not worth it , however I had an ARM64 on the build folder.  Arm64 build is only for niche stuffs like Linux on a PNG images WASM ...
 ---
 
 ## Quick Install (on the device)
@@ -141,6 +141,7 @@ chmod +x fastfetchRISCV32 && ./fastfetchRISCV32
 ### PNG image
 
 > DopeOS was distributed on PNG and renaming to HTML would boot linux so technically is a PNG
+
 ![1798474227333](images/1798474227333.png)
 
 ### [WSM (Windows Subsystem for macOS)](https://github.com/mxhm11cr/WSM)
