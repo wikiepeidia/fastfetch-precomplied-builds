@@ -155,6 +155,10 @@ chmod +x fastfetchRISCV32 && ./fastfetchRISCV32
 ![Redmi A1 Screenshot](images/2026-12-10%20%285%29.png)
 > Running `fastfetchARM32` via ADB on a Redmi A1 (`MT6761V/WBB`). Check out [XIAMOAI-220733SG-DESTRUCTION](https://github.com/wikiepeidia/XIAMOAI-220733SG-DESTRUCTION) for more experiments and "experience" things!
 
+
+#### WASM android 
+
+
 ## Building From Source
 
 Only needed if the pre-built binaries don't work for your device.
